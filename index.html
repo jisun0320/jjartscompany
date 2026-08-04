@@ -1,1168 +1,798 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CADENZA — a review of classical music. Orchestras, concertos, and interviews from Europe and Korea.">
-<meta name="theme-color" content="#6B1A28">
-<title>CADENZA — A Review of Classical Music</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>한강 필하모닉 오케스트라 정기연주회 · 웹 소개 (샘플)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Source+Serif+4:opsz,wght@8..60,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Tokens ---------- */
-  :root {
-    --paper:        #F1ECE1;
-    --paper-warm:   #E8E1D2;
-    --paper-deep:   #DDD3BE;
-    --ink:          #171614;
-    --ink-mute:     #4A4741;
-    --ink-soft:     #75706A;
-    --wine:         #6B1A28;
-    --wine-deep:    #4A1019;
-    --brass:        #A87F3C;
-    --rule:         #C7BFAD;
-    --rule-soft:    #E1D9C6;
+:root{
+  --ink:#0b1a34;--ink-2:#070f22;--ink-soft:#132649;
+  --gold:#c6a15b;--gold-lite:#e4cf9d;--gold-deep:#a17f3d;
+  --ivory:#f7f2e8;--paper:#fbf8f1;
+  --star:#9cc0e8;--crimson:#b23a2e;
+  --on-dark:rgba(247,242,232,.86);--on-dark-mute:rgba(247,242,232,.55);
+  --on-light:#2a2f3a;--on-light-mute:#6a6f7a;
+  --line:rgba(198,161,91,.28);
+  --notice-h:32px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--on-light);
+  line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.latin{font-family:'Cormorant Garamond',serif;}
 
-    --f-display: "Fraunces", "Times New Roman", serif;
-    --f-body:    "Source Serif 4", Georgia, serif;
-    --f-ui:      "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+/* fixed disclaimer notice */
+.notice{position:fixed;top:0;left:0;width:100%;height:var(--notice-h);z-index:150;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:rgba(7,15,34,.96);border-bottom:1px solid rgba(198,161,91,.22);
+  color:var(--gold-lite);font-size:11px;letter-spacing:.04em;padding:0 14px;text-align:center;
+  white-space:nowrap;overflow:hidden;}
+.notice b{color:var(--gold);letter-spacing:.24em;font-family:'Cormorant Garamond',serif;
+  border:1px solid rgba(198,161,91,.5);border-radius:20px;padding:2px 8px;font-size:9.5px;}
+.notice .txt{overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:560px){.notice{font-size:10px}.notice b{display:none}}
 
-    --measure: 68ch;
-    --page-max: 1240px;
-    --gutter-x: clamp(20px, 4vw, 56px);
-  }
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-lite));}
+.topbar{position:fixed;top:var(--notice-h);left:0;width:100%;z-index:120;display:flex;align-items:center;
+  justify-content:space-between;padding:18px clamp(20px,5vw,64px);
+  transition:background .5s,padding .5s,box-shadow .5s;mix-blend-mode:difference;color:#fff;}
+.topbar.solid{background:rgba(7,15,34,.94);mix-blend-mode:normal;color:var(--on-dark);
+  padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 rgba(198,161,91,.18);}
+.brand{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.16em;font-weight:600;
+  display:flex;align-items:center;gap:10px;}
+.brand b{color:var(--gold-lite);}
+.topnav{display:flex;gap:26px;font-size:12.5px;letter-spacing:.14em;}
+.topnav a{color:inherit;text-decoration:none;opacity:.8;transition:opacity .3s;}
+.topnav a:hover{opacity:1;}
+@media(max-width:940px){.topnav{display:none}}
 
-  /* ---------- Reset ---------- */
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--f-body);
-    font-size: 17px;
-    line-height: 1.55;
-    font-feature-settings: "kern", "onum", "liga";
-    -webkit-font-smoothing: antialiased;
-  }
-  img, svg { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  a:hover, a:focus-visible { color: var(--wine); }
-  a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; border-radius: 1px; }
-  button { font: inherit; cursor: pointer; }
+.dotnav{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:110;
+  display:flex;flex-direction:column;gap:15px;}
+.dotnav button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);background:transparent;
+  cursor:pointer;padding:0;position:relative;transition:.3s;mix-blend-mode:difference;}
+.dotnav button.active{background:var(--gold);transform:scale(1.35);}
+.dotnav button::after{content:attr(data-l);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-size:11px;letter-spacing:.1em;color:var(--gold-deep);background:rgba(251,248,241,.95);padding:3px 9px;
+  border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 6px 18px -10px rgba(11,26,52,.5);}
+.dotnav button:hover::after{opacity:1;}
+@media(max-width:940px){.dotnav{display:none}}
 
-  ::selection { background: var(--wine); color: var(--paper); }
+.section{position:relative;padding:clamp(90px,12vh,150px) clamp(22px,6vw,110px);}
+.wrap{max-width:1180px;margin:0 auto;}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold-deep);margin-bottom:22px;}
+.tag.on-dark{color:var(--gold);}
+.h-lead{font-family:'Noto Serif KR',serif;font-weight:600;line-height:1.28;
+  font-size:clamp(26px,4vw,46px);letter-spacing:-.01em;}
+.rule{width:56px;height:2px;background:var(--gold);margin:26px 0 30px;}
+.reveal{opacity:0;transform:translateY(38px);
+  transition:opacity 1.1s cubic-bezier(.16,.7,.2,1),transform 1.1s cubic-bezier(.16,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+.reveal.d3{transition-delay:.36s}.reveal.d4{transition-delay:.48s}
 
-  /* ---------- Small caps utility ---------- */
-  .eyebrow {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: var(--ink-mute);
-  }
-  .eyebrow--wine { color: var(--wine); }
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;color:var(--on-dark);
+  overflow:hidden;background:var(--ink-2);}
+.hero-bg{position:absolute;inset:-8% 0;z-index:0;will-change:transform;
+  background:radial-gradient(120% 90% at 74% 6%,rgba(198,161,91,.28),transparent 46%),
+    radial-gradient(100% 80% at 18% 100%,rgba(156,192,232,.14),transparent 55%),
+    linear-gradient(180deg,#0a1428,#0b1a34 42%,#050b1a);}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1900&q=80") center/cover;
+  opacity:.32;mix-blend-mode:luminosity;}
+.spot{position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .2s;
+  background:radial-gradient(320px 320px at 50% 28%,rgba(228,207,157,.15),transparent 70%);}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(50% 40% at 50% 28%,rgba(228,207,157,.16),transparent 70%),
+    linear-gradient(180deg,rgba(5,11,26,.5),rgba(5,11,26,.12) 40%,rgba(5,11,26,.92));}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(22px,6vw,110px) clamp(66px,10vh,116px);
+  max-width:1220px;margin:0 auto;width:100%;}
+.hero-ey{font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lite);
+  margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.hero-ey .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+.hero-ey .kr{letter-spacing:.16em;font-size:11.5px;color:var(--on-dark-mute);}
+.hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(30px,4.6vw,58px);
+  line-height:1.2;letter-spacing:-.01em;color:#fdfaf3;}
+.hero h1 .em{color:var(--gold-lite);}
+.hero .en-title{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-lite);
+  font-size:clamp(17px,2.1vw,24px);margin-top:12px;letter-spacing:.03em;}
+.hero .sub{margin-top:22px;font-size:clamp(14px,1.5vw,17px);color:var(--on-dark);max-width:560px;
+  font-weight:300;line-height:1.85;}
+.hero .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:13px;
+  letter-spacing:.04em;color:var(--on-dark-mute);}
+.hero .meta b{color:var(--gold-lite);font-weight:500;}
+.ld{opacity:0;transform:translateY(24px);animation:ld 1s cubic-bezier(.16,.7,.2,1) forwards;}
+.ld.a1{animation-delay:.15s}.ld.a2{animation-delay:.33s}.ld.a3{animation-delay:.5s}
+.ld.a4{animation-delay:.67s}.ld.a5{animation-delay:.84s}
+@keyframes ld{to{opacity:1;transform:none}}
+.scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;
+  font-size:10px;letter-spacing:.4em;color:var(--on-dark-mute);text-align:center;text-transform:uppercase;}
+.scrollcue .bar{width:1px;height:42px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);
+  animation:cue 2.2s ease-in-out infinite;transform-origin:top;}
+@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
 
-  /* ---------- Frame ---------- */
-  .page {
-    max-width: var(--page-max);
-    margin: 0 auto;
-    padding: 0 var(--gutter-x);
-  }
+/* HERO moon + stars */
+.hero-stars{position:absolute;inset:0 0 40% 0;z-index:2;pointer-events:none;}
+.mstar{position:absolute;border-radius:50%;background:#fff;opacity:.15;
+  box-shadow:0 0 6px rgba(255,255,255,.7);animation:mtw 4.5s ease-in-out infinite;}
+@keyframes mtw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
+.moon-wrap{position:absolute;top:clamp(64px,13vh,132px);right:clamp(24px,9vw,150px);
+  z-index:2;width:clamp(118px,17vw,216px);aspect-ratio:1;pointer-events:none;}
+.moon-wrap .halo{position:absolute;inset:-42%;border-radius:50%;opacity:.5;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(228,207,157,.30),rgba(228,207,157,.07) 44%,transparent 68%);
+  filter:blur(6px);}
+.moon-svg{position:relative;width:100%;height:100%;display:block;
+  filter:drop-shadow(0 0 24px rgba(228,207,157,.35));}
+@media(max-width:640px){.moon-wrap{top:88px;right:18px;width:112px}.hero-stars{inset:0 0 55% 0}}
 
-  /* ---------- Top bar ---------- */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--rule-soft);
-    font-family: var(--f-ui);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    color: var(--ink-mute);
-  }
-  .topbar__left { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  .topbar__right { display: flex; gap: 18px; align-items: center; }
-  .topbar__right a { position: relative; }
-  .topbar__right a + a::before {
-    content: "";
-    position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
-    width: 1px; height: 11px; background: var(--rule);
-  }
-  .lang-toggle {
-    display: inline-flex; gap: 6px; align-items: center;
-    padding: 2px 8px; border: 1px solid var(--rule); border-radius: 999px;
-    font-size: 11px; letter-spacing: 0.14em;
-  }
-  .lang-toggle .active { color: var(--wine); font-weight: 600; }
+/* CONCEPT / VISION */
+.vision{background:linear-gradient(180deg,#050b1a,#0b1a34 60%,#0a1730);color:var(--on-dark);
+  text-align:center;overflow:hidden;}
+.vision .h-lead{color:#fdfaf3;max-width:860px;margin:0 auto;}
+.vision .h-lead .g{color:var(--gold-lite);}
+.vision p{max-width:620px;margin:32px auto 0;font-weight:300;color:var(--on-dark);
+  font-size:clamp(15px,1.6vw,18px);line-height:2;}
+.sky{margin:48px auto 0;max-width:1100px;}
+.sky svg{width:100%;height:auto;overflow:visible;display:block;}
+.c-link{fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.75;transition:stroke-dashoffset 1.9s cubic-bezier(.4,0,.2,1);}
+.constel.hero-c .c-link{stroke-width:1.5;opacity:.95;stroke:var(--gold-lite);}
+.c-star{fill:var(--gold-lite);opacity:0;transition:opacity .9s ease;}
+.constel.in .c-star{opacity:1;animation:tw 4s ease-in-out infinite;}
+.c-star.big{fill:#fff;r:5;}
+.constel.hero-c .c-star{fill:#fdf6e2;}
+.c-label{font-family:'Cormorant Garamond',serif;font-style:italic;fill:var(--gold-lite);
+  font-size:13px;opacity:0;transition:opacity 1s ease .55s;}
+.constel.in .c-label{opacity:.5;}
+.constel.hero-c .c-label{font-size:15px;}
+.constel.hero-c.in .c-label{opacity:.75;}
+.c-dust{fill:var(--star);opacity:0;transition:opacity 1.6s ease;}
+.sky.in .c-dust{opacity:.5;}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.5}}
+.c-glow{fill:rgba(228,207,157,.14);opacity:0;transition:opacity 1.4s ease .3s;}
+.constel.in .c-glow{opacity:1;}
 
-  /* ---------- Masthead ---------- */
-  .masthead {
-    text-align: center;
-    padding: 56px 0 28px;
-  }
-  .masthead__kicker {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 22px;
-  }
-  .masthead__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 144, "wght" 400, "SOFT" 30;
-    font-size: clamp(72px, 15vw, 200px);
-    line-height: 0.85;
-    letter-spacing: -0.045em;
-    margin: 0;
-    color: var(--ink);
-  }
-  .masthead__title span {
-    color: var(--wine);
-    font-variation-settings: "opsz" 144, "wght" 400, "SOFT" 100;
-  }
-  .masthead__tagline {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 14;
-    font-style: italic;
-    font-size: 18px;
-    color: var(--ink-mute);
-    margin-top: 22px;
-    letter-spacing: 0.02em;
-  }
+/* STATS */
+.stats{background:linear-gradient(180deg,#0a1730,#070f22);color:var(--on-dark);
+  border-top:1px solid rgba(198,161,91,.14);border-bottom:1px solid rgba(198,161,91,.14);
+  padding:clamp(54px,8vh,82px) clamp(22px,6vw,110px);}
+.stats-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(16px,3vw,40px);text-align:center;}
+@media(max-width:720px){.stats-grid{grid-template-columns:1fr 1fr;gap:36px 16px}}
+.stat{position:relative;}
+.stat .n{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold-lite);
+  font-size:clamp(40px,5.6vw,68px);line-height:1;}
+.stat .n small{font-size:.42em;color:var(--gold);margin-left:3px;font-weight:500;}
+.stat .l{margin-top:14px;font-size:13px;letter-spacing:.06em;color:var(--on-dark-mute);}
+.stat:not(:last-child)::after{content:"";position:absolute;right:calc(-1*clamp(8px,1.5vw,20px));top:12%;
+  height:76%;width:1px;background:rgba(198,161,91,.2);}
+@media(max-width:720px){.stat::after{display:none}}
 
-  /* ---------- Primary nav ---------- */
-  .nav {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding: 14px 0;
-    flex-wrap: wrap;
-  }
-  .nav a {
-    font-family: var(--f-ui);
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-weight: 500;
-    padding: 4px 22px;
-    color: var(--ink);
-    position: relative;
-  }
-  .nav a + a::before {
-    content: "";
-    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 1px; height: 12px; background: var(--rule);
-  }
-  .nav a.is-active { color: var(--wine); }
+/* ABOUT (dark, media grid) */
+.about{background:linear-gradient(180deg,#070f22,#0b1a34);color:var(--on-dark);position:relative;overflow:hidden;}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about .h-lead{color:#fdfaf3}
+.about p.body{margin-top:26px;font-weight:300;color:var(--on-dark);font-size:15px;line-height:1.95;max-width:520px;}
+.about-pts{margin-top:30px;display:flex;flex-direction:column;gap:16px;}
+.about-pts .pt{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;}
+.about-pts .pt .i{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:18px;line-height:1.4;}
+.about-pts .pt b{color:#fdfaf3;font-weight:500;font-size:15px;font-family:'Noto Serif KR',serif;}
+.about-pts .pt span{display:block;color:var(--on-dark-mute);font-size:13.5px;line-height:1.6;margin-top:2px;}
+.about-media{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.8);border:1px solid rgba(198,161,91,.2);}
+.about-media .plate{position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.3);transition:transform 1.6s cubic-bezier(.16,.7,.2,1);
+  background-image:linear-gradient(200deg,rgba(198,161,91,.26),rgba(11,26,52,.6)),
+    url("https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1400&q=80");
+  background-blend-mode:multiply;}
+.about.in .about-media .plate{transform:scale(1);}
 
-  /* ---------- Issue marker ---------- */
-  .issue {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 40px 0 18px;
-    border-bottom: 2px solid var(--ink);
-    margin-bottom: 40px;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .issue__no {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 144, "wght" 300;
-    font-size: clamp(28px, 4vw, 44px);
-    letter-spacing: -0.01em;
-    line-height: 1;
-  }
-  .issue__no em {
-    font-style: italic;
-    color: var(--wine);
-    font-variation-settings: "opsz" 144, "wght" 400;
-  }
-  .issue__meta {
-    font-family: var(--f-ui);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-  .issue__meta strong { color: var(--ink); font-weight: 600; }
+/* PROGRAM */
+.prog{background:linear-gradient(180deg,#faf6ee,#f2ead9);position:relative;overflow:hidden;}
+.prog::before{content:"\266A";position:absolute;right:-1%;top:2%;font-size:clamp(180px,28vw,380px);
+  font-family:'Cormorant Garamond',serif;color:rgba(198,161,91,.07);pointer-events:none;line-height:1;}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);margin-top:56px;position:relative;z-index:1;}
+@media(max-width:840px){.prog-grid{grid-template-columns:1fr}}
+.part{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(28px,3.4vw,44px);
+  box-shadow:0 24px 60px -44px rgba(11,26,52,.4);transition:transform .5s,box-shadow .5s;}
+.part:hover{transform:translateY(-6px);box-shadow:0 34px 74px -42px rgba(11,26,52,.5);}
+.part .pt{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-deep);font-size:20px;letter-spacing:.04em;}
+.part h3{font-family:'Noto Serif KR',serif;font-weight:600;color:var(--ink);font-size:clamp(20px,2.4vw,26px);
+  margin:6px 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line);line-height:1.3;}
+.works{list-style:none;display:flex;flex-direction:column;gap:20px;}
+.works li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;}
+.works li .mv{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:15px;padding-top:2px;}
+.works li .cp{font-size:12.5px;letter-spacing:.12em;color:var(--gold-deep);text-transform:uppercase;}
+.works li .wk{font-family:'Noto Serif KR',serif;color:var(--ink);font-weight:600;font-size:15.5px;margin-top:3px;line-height:1.4;}
+.works li .no{font-size:13px;color:var(--on-light-mute);margin-top:4px;}
 
-  /* ---------- Section header (Op. XX) ---------- */
-  .section {
-    padding-top: 64px;
-    padding-bottom: 12px;
-  }
-  .section__head {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 24px;
-    align-items: center;
-    margin-bottom: 40px;
-  }
-  .section__op {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--brass);
-    font-weight: 600;
-  }
-  .section__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 72, "wght" 400;
-    font-size: clamp(28px, 3.5vw, 40px);
-    margin: 0;
-    letter-spacing: -0.015em;
-    line-height: 1;
-  }
-  .section__title em {
-    font-style: italic;
-    color: var(--wine);
-  }
-  .section__more {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    padding-bottom: 3px;
-    border-bottom: 1px solid currentColor;
-  }
-  .section__rule {
-    height: 1px;
-    background: var(--rule);
-    grid-column: 1 / -1;
-    margin-top: -20px;
-  }
+/* ARTISTS */
+.perf{background:var(--paper);}
+.artist{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:64px;}
+.artist.flip{grid-template-columns:1.1fr .9fr;}
+.artist.flip .a-media{order:2}
+@media(max-width:820px){.artist,.artist.flip{grid-template-columns:1fr}.artist.flip .a-media{order:0}}
+.a-media{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;
+  box-shadow:0 34px 70px -44px rgba(11,26,52,.55);}
+.a-media .plate{position:absolute;inset:0;background-size:cover;background-position:center top;
+  transform:scale(1.25);transition:transform 1.5s cubic-bezier(.16,.7,.2,1);filter:grayscale(.15);}
+.artist.in .a-media .plate{transform:scale(1);}
+.a-media::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 55%,rgba(11,26,52,.4));}
+.a-body .role{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);}
+.a-body h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(24px,3.2vw,36px);
+  color:var(--ink);margin:14px 0 4px;line-height:1.2;}
+.a-body h3 .en{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--gold-deep);
+  font-size:.7em;letter-spacing:.02em;margin-left:8px;}
+.a-body .tagline{font-family:'Noto Serif KR',serif;font-style:italic;color:var(--gold-deep);font-size:15px;margin-bottom:22px;}
+.a-body ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.a-body ul li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.7;color:var(--on-light);}
+.a-body ul li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:1px;background:var(--gold);}
+.a-body ul li b{color:var(--ink);font-weight:600;}
 
-  /* ---------- Hero feature ---------- */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: clamp(24px, 4vw, 64px);
-    align-items: start;
-  }
-  .hero__figure {
-    position: relative;
-    aspect-ratio: 5 / 4;
-    background:
-      radial-gradient(120% 90% at 30% 20%, #7A2233 0%, #4A1019 55%, #2D0A11 100%);
-    overflow: hidden;
-  }
-  .hero__figure::before {
-    /* stylised stage silhouette */
-    content: "";
-    position: absolute; inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 20% 78%, rgba(241,236,225,.85), transparent 50%),
-      radial-gradient(1px 1px at 26% 82%, rgba(241,236,225,.75), transparent 50%),
-      radial-gradient(1px 1px at 34% 79%, rgba(241,236,225,.9), transparent 50%),
-      radial-gradient(1px 1px at 42% 83%, rgba(241,236,225,.8), transparent 50%),
-      radial-gradient(1px 1px at 50% 78%, rgba(241,236,225,.9), transparent 50%),
-      radial-gradient(1px 1px at 58% 82%, rgba(241,236,225,.75), transparent 50%),
-      radial-gradient(1px 1px at 66% 80%, rgba(241,236,225,.85), transparent 50%),
-      radial-gradient(1px 1px at 74% 83%, rgba(241,236,225,.7), transparent 50%),
-      radial-gradient(1px 1px at 82% 79%, rgba(241,236,225,.9), transparent 50%),
-      radial-gradient(2px 2px at 50% 40%, rgba(168,127,60,.4), transparent 70%),
-      linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35) 100%);
-  }
-  .hero__figure svg {
-    position: absolute; bottom: 0; left: 0; width: 100%; height: auto;
-    opacity: 0.9;
-  }
-  .hero__credit {
-    position: absolute; bottom: 12px; right: 14px;
-    font-family: var(--f-ui);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(241,236,225,.6);
-  }
-  .hero__body { padding-top: 4px; }
-  .hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .hero__eyebrow .dot { width: 6px; height: 6px; background: var(--wine); border-radius: 50%; }
-  .hero__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 72, "wght" 400;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 0 0 22px;
-  }
-  .hero__title em { font-style: italic; color: var(--wine); }
-  .hero__dek {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 24, "wght" 350;
-    font-style: italic;
-    font-size: 20px;
-    line-height: 1.4;
-    color: var(--ink-mute);
-    margin: 0 0 28px;
-    max-width: 40ch;
-  }
-  .hero__meta {
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    padding-top: 20px;
-    border-top: 1px solid var(--rule);
-  }
-  .hero__byline {
-    font-family: var(--f-ui);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-  }
-  .hero__byline strong { color: var(--ink); font-weight: 600; letter-spacing: 0.06em; }
-  .stars { display: inline-flex; gap: 2px; color: var(--brass); font-size: 15px; letter-spacing: 1px; }
-  .stars .hollow { color: var(--rule); }
+/* SCHEDULE (interactive) */
+.sched{background:linear-gradient(180deg,#0b1a34,#070f22);color:var(--on-dark);}
+.sched .tag{color:var(--gold)}.sched .h-lead{color:#fdfaf3}
+.sched-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,64px);margin-top:56px;align-items:stretch;}
+@media(max-width:860px){.sched-grid{grid-template-columns:1fr}}
+.sched-list{display:flex;flex-direction:column;border-top:1px solid rgba(198,161,91,.22);}
+.sched-date{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+  padding:20px 6px;border-bottom:1px solid rgba(198,161,91,.22);cursor:pointer;width:100%;text-align:left;
+  background:none;border-left:none;border-right:none;border-top:none;transition:padding-left .35s,background .35s;}
+.sched-date:hover{padding-left:14px;background:rgba(198,161,91,.06);}
+.sched-date .d{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold-lite);line-height:1;min-width:64px;}
+.sched-date .d small{display:block;font-family:'Noto Sans KR';font-size:11px;color:var(--on-dark-mute);letter-spacing:.1em;margin-top:4px;}
+.sched-date .v{font-family:'Noto Serif KR',serif;font-weight:500;color:var(--on-dark);font-size:15px;}
+.sched-date .t{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:14px;letter-spacing:.06em;}
+.sched-date.active{background:rgba(198,161,91,.1);padding-left:14px;}
+.sched-date.active .v{color:#fdfaf3;}
+.sched-detail{position:relative;border-radius:5px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;
+  box-shadow:0 30px 70px -46px rgba(0,0,0,.7);background:var(--ink);}
+.sched-detail .plate{position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.08);transition:transform 1s ease,opacity .6s ease;}
+.sched-detail::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,15,34,.15),rgba(7,15,34,.9));}
+.sched-detail .info{position:relative;z-index:1;padding:clamp(24px,3vw,38px);}
+.sched-detail .info .c{font-family:'Noto Serif KR',serif;font-weight:600;color:#fdfaf3;font-size:clamp(22px,3vw,32px);}
+.sched-detail .info .c .en{font-family:'Cormorant Garamond',serif;color:var(--gold-lite);font-size:.62em;margin-left:10px;letter-spacing:.05em;}
+.sched-detail .info .meta2{color:var(--gold-lite);font-size:13px;letter-spacing:.06em;margin-top:10px;}
+.sched-detail .info .desc{color:var(--on-dark);font-size:14px;font-weight:300;margin-top:6px;max-width:440px;}
+.sched-detail.swap .plate{opacity:.35;}
 
-  /* ---------- Article grid ---------- */
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px 32px;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-  }
-  .card__figure {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 18px;
-    position: relative;
-    overflow: hidden;
-  }
-  .card__figure--a { background: linear-gradient(160deg, #2E3540 0%, #4A5766 60%, #1A2028 100%); }
-  .card__figure--b { background: linear-gradient(160deg, #A87F3C 0%, #7A5A28 55%, #4A3818 100%); }
-  .card__figure--c { background: linear-gradient(160deg, #6B1A28 0%, #451017 60%, #2A0810 100%); }
-  .card__figure--d { background: linear-gradient(160deg, #4A4741 0%, #2E2B25 60%, #17140F 100%); }
-  .card__figure::after {
-    content: "";
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(600px 200px at 50% 130%, rgba(255,255,255,.06), transparent 70%),
-      repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.04) 2px 3px);
-    mix-blend-mode: overlay;
-  }
-  .card__figure svg {
-    position: absolute; inset: 0; margin: auto; opacity: 0.86;
-  }
-  .card__tag {
-    font-family: var(--f-ui);
-    font-size: 10px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--wine);
-    font-weight: 600;
-    margin-bottom: 10px;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .card__tag::before {
-    content: ""; width: 18px; height: 1px; background: var(--wine);
-  }
-  .card__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 36, "wght" 450;
-    font-size: 22px;
-    line-height: 1.18;
-    letter-spacing: -0.01em;
-    margin: 0 0 12px;
-  }
-  .card__title em { font-style: italic; color: var(--wine); }
-  .card__dek {
-    font-family: var(--f-body);
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--ink-mute);
-    margin: 0 0 14px;
-    flex: 1;
-  }
-  .card__byline {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-  }
-  .card__byline strong { color: var(--ink); font-weight: 600; }
+/* EXPERIENCE */
+.exp{background:var(--paper);}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;}
+@media(max-width:900px){.exp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.exp-grid{grid-template-columns:1fr}}
+.exp-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 26px;
+  box-shadow:0 22px 54px -44px rgba(11,26,52,.4);transition:transform .5s;}
+.exp-card:hover{transform:translateY(-6px);}
+.exp-card .ico{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold);line-height:1;margin-bottom:16px;}
+.exp-card h4{font-family:'Noto Serif KR',serif;font-weight:600;color:var(--ink);font-size:17px;margin-bottom:12px;}
+.exp-card p{font-size:13.5px;color:var(--on-light-mute);line-height:1.7;}
 
-  /* ---------- Two-column split (reviews + listings) ---------- */
-  .split {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(28px, 5vw, 72px);
-    align-items: start;
-  }
-  .split__col > h3 {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 48, "wght" 400;
-    font-size: 28px;
-    letter-spacing: -0.01em;
-    margin: 0 0 20px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--ink);
-  }
-  .split__col > h3 em { font-style: italic; color: var(--wine); }
+/* TICKETS */
+.tick{background:linear-gradient(180deg,#f2ead9,#faf6ee);}
+.tick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;}
+@media(max-width:820px){.tick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.tick-grid{grid-template-columns:1fr}}
+.tier{background:#fff;border:1px solid var(--line);border-radius:5px;padding:30px 24px;text-align:center;
+  position:relative;box-shadow:0 22px 54px -46px rgba(11,26,52,.4);transition:transform .5s,border-color .5s;}
+.tier:hover{transform:translateY(-6px);border-color:var(--gold);}
+.tier.best{background:linear-gradient(180deg,#fff,#fbf5e9);border-color:var(--gold);}
+.tier .tg{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold-deep);line-height:1;}
+.tier .seat{font-size:12px;letter-spacing:.14em;color:var(--on-light-mute);margin:8px 0 18px;text-transform:uppercase;}
+.tier .price{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--ink);font-size:30px;line-height:1;}
+.tier .price small{font-size:.5em;color:var(--on-light-mute);font-weight:500;margin-left:4px;}
+.tier .note{font-size:12px;color:var(--on-light-mute);margin-top:14px;line-height:1.6;}
+.tick-foot{margin-top:30px;text-align:center;font-size:12.5px;color:var(--on-light-mute);font-style:italic;}
 
-  /* Reviews list */
-  .reviews { list-style: none; margin: 0; padding: 0; }
-  .review {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .review:last-child { border-bottom: 0; }
-  .review__stars {
-    text-align: right;
-    padding-top: 2px;
-    min-width: 92px;
-  }
-  .review__stars .stars { display: block; margin-bottom: 6px; }
-  .review__score {
-    font-family: var(--f-ui);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    display: block;
-  }
-  .review__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 36, "wght" 450;
-    font-size: 18px;
-    line-height: 1.2;
-    letter-spacing: -0.005em;
-    margin: 0 0 6px;
-  }
-  .review__title em { font-style: italic; color: var(--wine); }
-  .review__meta {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-  }
-  .review__meta strong { color: var(--ink); font-weight: 600; }
+/* FINALE */
+.finale{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;background:var(--ink-2);color:var(--on-dark);}
+.finale .fbg{position:absolute;inset:-6% 0;z-index:0;will-change:transform;
+  background:radial-gradient(60% 50% at 50% 40%,rgba(198,161,91,.2),transparent 70%),
+    linear-gradient(180deg,#050b1a,#0b1a34 55%,#050b1a);}
+.finale .fbg::after{content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1800&q=80") center/cover;
+  opacity:.18;mix-blend-mode:luminosity;}
+.finale .fin-inner{position:relative;z-index:2;padding:0 24px;}
+.finale .fin-ey{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;}
+.finale h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(28px,5vw,56px);
+  color:#fdfaf3;line-height:1.2;}
+.finale .mus{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-lite);
+  font-size:clamp(20px,3vw,34px);margin:18px 0 30px;}
+.finale .kr{font-family:'Noto Serif KR',serif;font-weight:400;color:var(--on-dark);font-size:clamp(15px,1.8vw,19px);}
+.cta{display:inline-block;margin-top:40px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink);background:linear-gradient(180deg,var(--gold-lite),var(--gold));padding:15px 40px;border-radius:2px;
+  text-decoration:none;font-weight:700;transition:transform .4s,box-shadow .4s;box-shadow:0 18px 40px -18px rgba(198,161,91,.6);}
+.cta:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(198,161,91,.7);}
+.finale .credit{margin-top:44px;font-size:11px;letter-spacing:.3em;color:var(--on-dark-mute);text-transform:uppercase;}
 
-  /* Listings */
-  .listings { list-style: none; margin: 0; padding: 0; }
-  .listing {
-    display: grid;
-    grid-template-columns: 62px 1fr auto;
-    gap: 18px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule-soft);
-    align-items: start;
-  }
-  .listing:last-child { border-bottom: 0; }
-  .listing__date {
-    text-align: left;
-    padding-top: 2px;
-  }
-  .listing__day {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 48, "wght" 400;
-    font-size: 30px;
-    line-height: 1;
-    display: block;
-    color: var(--wine);
-    letter-spacing: -0.02em;
-  }
-  .listing__mon {
-    font-family: var(--f-ui);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    display: block;
-    margin-top: 4px;
-  }
-  .listing__body {
-    font-family: var(--f-body);
-    padding-top: 4px;
-  }
-  .listing__prog {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 24, "wght" 450;
-    font-size: 16px;
-    line-height: 1.25;
-    margin: 0 0 4px;
-    letter-spacing: -0.005em;
-  }
-  .listing__prog em { font-style: italic; color: var(--wine); }
-  .listing__where {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-  }
-  .listing__where strong { color: var(--ink); font-weight: 500; }
-  .listing__city {
-    font-family: var(--f-ui);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    padding-top: 8px;
-    white-space: nowrap;
-  }
+footer{background:#050b1a;color:var(--on-dark-mute);text-align:center;padding:34px 20px;
+  font-size:12px;letter-spacing:.05em;line-height:1.9;border-top:1px solid rgba(198,161,91,.14);}
+footer b{color:var(--gold);font-family:'Cormorant Garamond',serif;letter-spacing:.14em;}
+footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
 
-  /* ---------- Interview feature ---------- */
-  .interview {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: clamp(28px, 5vw, 72px);
-    align-items: center;
-    background: var(--paper-warm);
-    padding: clamp(28px, 5vw, 56px);
-    margin-top: 8px;
-  }
-  .interview__figure {
-    aspect-ratio: 4 / 5;
-    background:
-      radial-gradient(90% 60% at 50% 30%, #C7A56A 0%, #8B6A32 50%, #4A3818 100%);
-    position: relative;
-    overflow: hidden;
-  }
-  .interview__figure svg {
-    position: absolute; inset: 0; margin: auto; opacity: 0.9;
-  }
-  .interview__figure::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.35));
-  }
-  .interview__body h3 {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 96, "wght" 400;
-    font-size: clamp(28px, 3.6vw, 44px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 16px 0 20px;
-  }
-  .interview__body h3 em { font-style: italic; color: var(--wine); }
-  .interview__pull {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 36;
-    font-style: italic;
-    font-size: 22px;
-    line-height: 1.35;
-    color: var(--ink);
-    padding-left: 22px;
-    border-left: 2px solid var(--wine);
-    margin: 24px 0;
-  }
-  .interview__byline {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-  .interview__byline strong { color: var(--ink); font-weight: 600; }
-
-  /* ---------- Newsletter ---------- */
-  .downbeat {
-    margin-top: 96px;
-    padding: 72px var(--gutter-x);
-    background: var(--ink);
-    color: var(--paper);
-    text-align: center;
-    margin-left: calc(-1 * var(--gutter-x));
-    margin-right: calc(-1 * var(--gutter-x));
-  }
-  .downbeat__eyebrow {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 20px;
-  }
-  .downbeat__title {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 144, "wght" 300;
-    font-size: clamp(36px, 5vw, 60px);
-    line-height: 1.05;
-    margin: 0 0 18px;
-    letter-spacing: -0.02em;
-  }
-  .downbeat__title em {
-    font-style: italic;
-    font-variation-settings: "opsz" 144, "wght" 400;
-    color: var(--brass);
-  }
-  .downbeat__dek {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 24;
-    font-style: italic;
-    font-size: 18px;
-    color: rgba(241,236,225,0.7);
-    max-width: 44ch;
-    margin: 0 auto 32px;
-    line-height: 1.4;
-  }
-  .downbeat__form {
-    display: inline-flex;
-    align-items: stretch;
-    gap: 0;
-    border-bottom: 1px solid var(--brass);
-    max-width: 460px;
-    width: 100%;
-  }
-  .downbeat__form input {
-    flex: 1;
-    background: transparent;
-    border: 0;
-    padding: 14px 4px;
-    color: var(--paper);
-    font-family: var(--f-body);
-    font-size: 16px;
-    outline: none;
-  }
-  .downbeat__form input::placeholder { color: rgba(241,236,225,0.4); font-style: italic; }
-  .downbeat__form button {
-    background: transparent;
-    border: 0;
-    color: var(--brass);
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    font-weight: 600;
-    padding: 14px 16px 14px 24px;
-    transition: transform .2s;
-  }
-  .downbeat__form button:hover { transform: translateX(4px); color: var(--paper); }
-  .downbeat__note {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(241,236,225,0.4);
-    margin-top: 22px;
-  }
-
-  /* ---------- Footer ---------- */
-  .foot {
-    padding: 72px 0 40px;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 48px 32px;
-    border-top: 1px solid var(--rule);
-  }
-  .foot__brand h4 {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 96;
-    font-size: 40px;
-    line-height: 1;
-    margin: 0 0 12px;
-    letter-spacing: -0.03em;
-  }
-  .foot__brand h4 span { color: var(--wine); }
-  .foot__brand p {
-    font-family: var(--f-display);
-    font-variation-settings: "opsz" 14;
-    font-style: italic;
-    color: var(--ink-mute);
-    font-size: 14px;
-    max-width: 30ch;
-    line-height: 1.5;
-    margin: 0;
-  }
-  .foot__col h5 {
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 18px;
-    font-weight: 600;
-  }
-  .foot__col ul { list-style: none; margin: 0; padding: 0; }
-  .foot__col li { margin-bottom: 10px; }
-  .foot__col a {
-    font-family: var(--f-body);
-    font-size: 14px;
-    color: var(--ink-mute);
-  }
-  .foot__col a:hover { color: var(--wine); }
-
-  .foot__base {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 32px;
-    margin-top: 8px;
-    border-top: 1px solid var(--rule-soft);
-    font-family: var(--f-ui);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--ink-soft);
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .split { grid-template-columns: 1fr; }
-    .interview { grid-template-columns: 1fr; }
-    .foot { grid-template-columns: 1fr 1fr; }
-    .foot__brand { grid-column: 1 / -1; }
-  }
-  @media (max-width: 620px) {
-    body { font-size: 16px; }
-    .topbar { font-size: 11px; padding: 12px 0; }
-    .topbar__left { gap: 12px; }
-    .topbar__right { gap: 12px; }
-    .masthead { padding: 32px 0 20px; }
-    .nav { padding: 10px 0; gap: 0; }
-    .nav a { padding: 4px 12px; font-size: 10px; letter-spacing: 0.18em; }
-    .nav a + a::before { display: none; }
-    .grid-3 { grid-template-columns: 1fr; }
-    .foot { grid-template-columns: 1fr; }
-    .section__head { grid-template-columns: 1fr; gap: 8px; }
-    .section__more { justify-self: start; }
-    .review { grid-template-columns: 78px 1fr; }
-    .review__stars { text-align: left; }
-    .listing { grid-template-columns: 56px 1fr; }
-    .listing__city { grid-column: 2; padding-top: 6px; }
-    .downbeat { padding: 48px var(--gutter-x); }
-    .downbeat__form { flex-direction: column; align-items: stretch; border: 0; }
-    .downbeat__form input { border-bottom: 1px solid var(--brass); text-align: center; }
-    .downbeat__form button { padding: 16px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important}
+  .reveal,.ld{opacity:1;transform:none;transition:none}
+  .plate{transform:none!important}
+  .c-link{stroke-dashoffset:0!important;transition:none}
+  .c-star,.c-dust,.c-label,.c-glow{opacity:1!important;transition:none}
+  .spot{display:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<div class="notice">
+  <b>SAMPLE</b>
+  <span class="txt">본 페이지의 오케스트라·지휘자·연주자·공연장 등 모든 명칭은 임의로 제작된 가상 예시입니다.</span>
+</div>
+<nav class="dotnav" id="dotnav"></nav>
 
-<div class="page">
-
-  <!-- ============ TOP BAR ============ -->
-  <div class="topbar">
-    <div class="topbar__left">
-      <span>Saturday · 11 July 2026</span>
-      <span>Europe &amp; Korea Edition</span>
-    </div>
-    <div class="topbar__right">
-      <a href="#downbeat">Newsletter</a>
-      <a href="#">About</a>
-      <span class="lang-toggle"><span class="active">EN</span><span>·</span><span>KO</span></span>
-    </div>
-  </div>
-
-  <!-- ============ MASTHEAD ============ -->
-  <header class="masthead">
-    <div class="masthead__kicker">A Review of Classical Music &nbsp;·&nbsp; Est. 2024</div>
-    <h1 class="masthead__title">CADEN<span>Z</span>A<span style="color:var(--wine)">.</span></h1>
-    <p class="masthead__tagline">Orchestras, concertos, and the conversations behind them — from Europe and Korea.</p>
-  </header>
-
-  <!-- ============ NAV ============ -->
-  <nav class="nav" aria-label="Primary">
-    <a href="#latest" class="is-active">Latest</a>
-    <a href="#orchestras">Orchestras</a>
-    <a href="#concertos">Concertos</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#interviews">Interviews</a>
-    <a href="#listings">Listings</a>
-    <a href="#europe">Europe</a>
-    <a href="#korea">Korea</a>
+<header class="topbar" id="topbar">
+  <div class="brand"><span>HANGANG <b>PHIL.</b></span></div>
+  <nav class="topnav">
+    <a href="#concept">공연소개</a><a href="#about">오케스트라</a><a href="#program">프로그램</a>
+    <a href="#artists">출연진</a><a href="#schedule">일정</a><a href="#tickets">티켓</a>
   </nav>
+</header>
 
-  <!-- ============ ISSUE MARKER ============ -->
-  <div class="issue">
-    <div class="issue__no">Issue <em>Nº&nbsp;037</em></div>
-    <div class="issue__meta">Week of <strong>11 July 2026</strong> · Berlin · Vienna · Seoul · London</div>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="spot" id="spot"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-stars" aria-hidden="true">
+    <span class="mstar" style="top:16%;left:52%;width:2px;height:2px;animation-delay:.1s"></span>
+    <span class="mstar" style="top:24%;left:64%;width:3px;height:3px;animation-delay:1.1s"></span>
+    <span class="mstar" style="top:12%;left:80%;width:2px;height:2px;animation-delay:.6s"></span>
+    <span class="mstar" style="top:34%;left:58%;width:2px;height:2px;animation-delay:2.2s"></span>
+    <span class="mstar" style="top:42%;left:88%;width:2px;height:2px;animation-delay:1.6s"></span>
+    <span class="mstar" style="top:28%;left:44%;width:2px;height:2px;animation-delay:3s"></span>
+    <span class="mstar" style="top:20%;left:92%;width:3px;height:3px;animation-delay:.4s"></span>
+    <span class="mstar" style="top:50%;left:70%;width:2px;height:2px;animation-delay:2.6s"></span>
   </div>
+  <div class="moon-wrap" aria-hidden="true">
+    <div class="halo" id="moonHalo"></div>
+    <svg class="moon-svg" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="moonlit" cx="42%" cy="38%" r="74%">
+          <stop offset="0%" stop-color="#fffdf6"/>
+          <stop offset="55%" stop-color="#f2e9d1"/>
+          <stop offset="100%" stop-color="#d7c496"/>
+        </radialGradient>
+        <filter id="msoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        <clipPath id="litClip"><use href="#moonLit"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="62" fill="rgba(233,228,212,.05)"/>
+      <path id="moonLit" fill="url(#moonlit)" filter="url(#msoft)" d=""/>
+      <g clip-path="url(#litClip)" opacity=".14" fill="#b09867">
+        <circle cx="82" cy="80" r="9"/><circle cx="122" cy="98" r="6"/>
+        <circle cx="96" cy="130" r="11"/><circle cx="130" cy="72" r="4.5"/>
+        <circle cx="72" cy="114" r="5"/><circle cx="112" cy="118" r="4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-ey ld a1"><span class="dot"></span>한강 필하모닉 오케스트라 · 정기연주회 Vol. 21<span class="kr">SAMPLE PROPOSAL</span></div>
+    <h1 class="ld a2">달과 별, <span class="em">그리고 밤</span></h1>
+    <div class="en-title ld a2">Moon, Stars &amp; the Night</div>
+    <p class="sub ld a3">
+      도시의 불이 하나둘 꺼지는 시간, 90인의 오케스트라가 밤의 하늘을 연주합니다.
+      달빛에서 별의 대서사까지 — 하루의 끝에서 만나는 한 편의 음악.
+    </p>
+    <div class="meta ld a4">
+      <span><b>일시</b> 2026. 11. 20 (금) 19:30</span>
+      <span><b>장소</b> 한강아트센터 콘서트홀</span>
+      <span><b>협연</b> 피아니스트 한도경</span>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll<div class="bar"></div></div>
+</section>
 
-  <!-- ============ HERO FEATURE ============ -->
-  <article class="hero" id="latest">
-    <figure class="hero__figure" aria-hidden="true">
-      <!-- stylised concert-hall silhouette -->
-      <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMax slice" fill="none">
-        <!-- rear scrim: pipes -->
-        <g stroke="#A87F3C" stroke-width="1.2" opacity="0.55">
-          <line x1="70"  y1="80"  x2="70"  y2="180"/>
-          <line x1="105" y1="60"  x2="105" y2="180"/>
-          <line x1="140" y1="46"  x2="140" y2="180"/>
-          <line x1="175" y1="38"  x2="175" y2="180"/>
-          <line x1="210" y1="34"  x2="210" y2="180"/>
-          <line x1="250" y1="30"  x2="250" y2="180"/>
-          <line x1="290" y1="34"  x2="290" y2="180"/>
-          <line x1="325" y1="38"  x2="325" y2="180"/>
-          <line x1="360" y1="46"  x2="360" y2="180"/>
-          <line x1="395" y1="60"  x2="395" y2="180"/>
-          <line x1="430" y1="80"  x2="430" y2="180"/>
+<!-- CONCEPT -->
+<section class="section vision" id="concept" data-nav="공연소개">
+  <div class="wrap">
+    <div class="tag on-dark reveal">Concept · 공연 소개</div>
+    <h2 class="h-lead reveal d1">하루의 끝에서 시작되는<br><span class="g">밤의 오케스트라</span></h2>
+    <p class="reveal d2">
+      밤은 가장 조용하지만 가장 많은 이야기를 품은 시간입니다.
+      한강 필하모닉은 달빛의 서정에서 별의 웅장한 대서사까지,
+      밤이라는 하나의 테마로 엮은 프로그램을 통해 익숙한 명곡을 새로운 감정으로 되살립니다.
+    </p>
+    <!-- night sky: multiple constellations, drawn progressively on scroll -->
+    <div class="sky" id="sky">
+      <svg viewBox="0 0 1200 660" role="img" aria-label="여러 별자리가 그려지는 밤하늘">
+        <!-- scattered dust stars -->
+        <g>
+          <circle class="c-dust" cx="90" cy="70" r="1.4"/><circle class="c-dust" cx="180" cy="300" r="1"/>
+          <circle class="c-dust" cx="60" cy="420" r="1.2"/><circle class="c-dust" cx="240" cy="560" r="1"/>
+          <circle class="c-dust" cx="420" cy="80" r="1"/><circle class="c-dust" cx="520" cy="250" r="1.3"/>
+          <circle class="c-dust" cx="700" cy="60" r="1"/><circle class="c-dust" cx="640" cy="470" r="1.2"/>
+          <circle class="c-dust" cx="800" cy="360" r="1"/><circle class="c-dust" cx="1010" cy="80" r="1.3"/>
+          <circle class="c-dust" cx="1130" cy="260" r="1"/><circle class="c-dust" cx="1080" cy="560" r="1.2"/>
+          <circle class="c-dust" cx="380" cy="360" r="1"/><circle class="c-dust" cx="900" cy="600" r="1"/>
+          <circle class="c-dust" cx="1160" cy="440" r="1.1"/><circle class="c-dust" cx="30" cy="220" r="1"/>
+          <circle class="c-dust" cx="470" cy="600" r="1.2"/><circle class="c-dust" cx="760" cy="200" r="1"/>
         </g>
-        <!-- conductor podium -->
-        <ellipse cx="250" cy="215" rx="24" ry="4" fill="#F1ECE1" opacity="0.5"/>
-        <line x1="250" y1="215" x2="250" y2="180" stroke="#F1ECE1" stroke-width="1.2" opacity="0.75"/>
-        <!-- baton arc -->
-        <path d="M 250 180 Q 264 168 272 175" stroke="#F1ECE1" stroke-width="1" opacity="0.6" fill="none"/>
-        <!-- musicians (arc of seated silhouettes) -->
-        <g fill="#F1ECE1" opacity="0.78">
-          <circle cx="120" cy="225" r="6"/>
-          <circle cx="150" cy="222" r="6"/>
-          <circle cx="182" cy="220" r="6"/>
-          <circle cx="215" cy="219" r="6"/>
-          <circle cx="285" cy="219" r="6"/>
-          <circle cx="318" cy="220" r="6"/>
-          <circle cx="350" cy="222" r="6"/>
-          <circle cx="380" cy="225" r="6"/>
+
+        <!-- CENTER · Lyra (거문고자리) -->
+        <g class="constel hero-c">
+          <circle class="c-glow" cx="600" cy="320" r="120"/>
+          <path class="c-link" d="M600 236 L556 292 L548 404 L656 412 L648 298 L600 236 M556 292 L648 298"/>
+          <circle class="c-star big" cx="600" cy="236"/>
+          <circle class="c-star" cx="556" cy="292" r="3.4"/><circle class="c-star" cx="648" cy="298" r="3.4"/>
+          <circle class="c-star" cx="548" cy="404" r="3"/><circle class="c-star" cx="656" cy="412" r="3"/>
+          <text class="c-label" x="600" y="218" text-anchor="middle">Lyra · 거문고자리</text>
         </g>
-        <g fill="#F1ECE1" opacity="0.65">
-          <rect x="112" y="230" width="16" height="25" rx="2"/>
-          <rect x="142" y="228" width="16" height="27" rx="2"/>
-          <rect x="174" y="226" width="16" height="29" rx="2"/>
-          <rect x="207" y="225" width="16" height="30" rx="2"/>
-          <rect x="277" y="225" width="16" height="30" rx="2"/>
-          <rect x="310" y="226" width="16" height="29" rx="2"/>
-          <rect x="342" y="228" width="16" height="27" rx="2"/>
-          <rect x="372" y="230" width="16" height="25" rx="2"/>
+
+        <!-- upper-left · Cassiopeia (카시오페이아자리) -->
+        <g class="constel">
+          <path class="c-link" d="M120 150 L190 96 L262 156 L330 100 L398 158"/>
+          <circle class="c-star" cx="120" cy="150" r="2.8"/><circle class="c-star" cx="190" cy="96" r="2.8"/>
+          <circle class="c-star" cx="262" cy="156" r="3.2"/><circle class="c-star" cx="330" cy="100" r="2.8"/>
+          <circle class="c-star" cx="398" cy="158" r="2.8"/>
+          <text class="c-label" x="120" y="138" text-anchor="start">Cassiopeia</text>
+        </g>
+
+        <!-- upper-right · Cygnus (백조자리, 북십자성) -->
+        <g class="constel">
+          <path class="c-link" d="M960 90 L960 250 M880 168 L1040 168"/>
+          <circle class="c-star" cx="960" cy="90" r="2.8"/><circle class="c-star" cx="960" cy="168" r="3.2"/>
+          <circle class="c-star" cx="960" cy="250" r="2.8"/><circle class="c-star" cx="880" cy="168" r="2.6"/>
+          <circle class="c-star" cx="1040" cy="168" r="2.6"/>
+          <text class="c-label" x="1040" y="252" text-anchor="end">Cygnus</text>
+        </g>
+
+        <!-- lower-left · Orion (오리온자리) -->
+        <g class="constel">
+          <path class="c-link" d="M180 452 L232 512 L206 596 M300 458 L286 528 L316 590 M232 512 L258 520 L286 528"/>
+          <circle class="c-star" cx="180" cy="452" r="3"/><circle class="c-star" cx="300" cy="458" r="2.8"/>
+          <circle class="c-star" cx="232" cy="512" r="2.4"/><circle class="c-star" cx="258" cy="520" r="2.4"/>
+          <circle class="c-star" cx="286" cy="528" r="2.4"/>
+          <circle class="c-star" cx="206" cy="596" r="3"/><circle class="c-star" cx="316" cy="590" r="2.8"/>
+          <text class="c-label" x="180" y="440" text-anchor="start">Orion</text>
+        </g>
+
+        <!-- lower-right · Ursa Minor dipper (작은곰자리) -->
+        <g class="constel">
+          <path class="c-link" d="M896 560 L964 548 L972 486 L910 496 Z M972 486 L1026 458 L1074 476"/>
+          <circle class="c-star" cx="896" cy="560" r="2.6"/><circle class="c-star" cx="964" cy="548" r="2.6"/>
+          <circle class="c-star" cx="972" cy="486" r="2.8"/><circle class="c-star" cx="910" cy="496" r="2.6"/>
+          <circle class="c-star" cx="1026" cy="458" r="2.4"/><circle class="c-star" cx="1074" cy="476" r="2.8"/>
+          <text class="c-label" x="1074" y="500" text-anchor="end">Ursa Minor</text>
+        </g>
+
+        <!-- bottom-center · Triangulum (삼각형자리) -->
+        <g class="constel">
+          <path class="c-link" d="M560 596 L648 596 L604 542 Z"/>
+          <circle class="c-star" cx="560" cy="596" r="2.4"/><circle class="c-star" cx="648" cy="596" r="2.4"/>
+          <circle class="c-star" cx="604" cy="542" r="2.6"/>
+          <text class="c-label" x="604" y="628" text-anchor="middle">Triangulum</text>
         </g>
       </svg>
-      <span class="hero__credit">Photograph · Berliner Philharmonie</span>
-    </figure>
-
-    <div class="hero__body">
-      <div class="hero__eyebrow">
-        <span class="dot"></span>
-        <span class="eyebrow eyebrow--wine">Lead Review · Berlin</span>
-      </div>
-      <h2 class="hero__title">Petrenko turns Bruckner's Eighth <em>inward</em> — a performance of terrifying restraint.</h2>
-      <p class="hero__dek">At the Philharmonie, the Berliners refuse the symphony's gilded reputation and find, instead, its long silences. It is not the performance Bruckner asks for. It may be the one he needs.</p>
-      <div class="hero__meta">
-        <span class="stars" aria-label="Five stars">★★★★★</span>
-        <span class="hero__byline">By <strong>Eleanor Marsh</strong> · Berlin · 09 July</span>
-      </div>
     </div>
-  </article>
+  </div>
+</section>
 
-  <!-- ============ OP. 01 — LATEST ============ -->
-  <section class="section" id="orchestras">
-    <div class="section__head">
-      <span class="section__op">Op. 01</span>
-      <h2 class="section__title">Latest <em>from the desk</em></h2>
-      <a href="#" class="section__more">All Stories →</a>
-      <div class="section__rule"></div>
-    </div>
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="n" data-count="90"><small>인</small></div><div class="l">오케스트라 편성</div></div>
+    <div class="stat reveal d1"><div class="n" data-count="2"><small>부</small></div><div class="l">프로그램 구성</div></div>
+    <div class="stat reveal d2"><div class="n" data-count="120"><small>분</small></div><div class="l">러닝타임 (인터미션 포함)</div></div>
+    <div class="stat reveal d3"><div class="n" data-count="21">0</div><div class="l">정기연주회 Vol.</div></div>
+  </div>
+</section>
 
-    <div class="grid-3">
-
-      <!-- Card 1 -->
-      <article class="card">
-        <div class="card__figure card__figure--a" aria-hidden="true">
-          <svg viewBox="0 0 200 150" width="72" height="54">
-            <path d="M40 100 Q60 30 100 30 Q140 30 160 100 M100 30 L100 20 M92 20 L108 20" stroke="#F1ECE1" stroke-width="1.6" fill="none" opacity="0.85"/>
-          </svg>
-        </div>
-        <span class="card__tag">Profile · Amsterdam</span>
-        <h3 class="card__title">How Klaus Mäkelä is <em>rebuilding</em> the Concertgebouw, one Sibelius at a time.</h3>
-        <p class="card__dek">Two seasons in, the young Finnish maestro is neither courting the past nor breaking it. He is doing something quieter, and harder to name.</p>
-        <span class="card__byline">By <strong>Marta van Doorn</strong> · 08 Jul</span>
-      </article>
-
-      <!-- Card 2 -->
-      <article class="card">
-        <div class="card__figure card__figure--b" aria-hidden="true">
-          <svg viewBox="0 0 200 150" width="120" height="80">
-            <g stroke="#F1ECE1" stroke-width="1.4" fill="none" opacity="0.9">
-              <path d="M20 40 L180 40"/><path d="M20 55 L180 55"/><path d="M20 70 L180 70"/><path d="M20 85 L180 85"/><path d="M20 100 L180 100"/>
-              <circle cx="55" cy="80" r="5" fill="#F1ECE1"/>
-              <circle cx="95" cy="72" r="5" fill="#F1ECE1"/>
-              <circle cx="135" cy="65" r="5" fill="#F1ECE1"/>
-              <line x1="60" y1="80" x2="60" y2="45"/>
-              <line x1="100" y1="72" x2="100" y2="45"/>
-              <line x1="140" y1="65" x2="140" y2="45"/>
-            </g>
-          </svg>
-        </div>
-        <span class="card__tag">Recital · Seoul</span>
-        <h3 class="card__title">Seong-Jin Cho returns to Chopin — familiar ground, unfamiliar answers.</h3>
-        <p class="card__dek">At Lotte Concert Hall, a recital that seemed to test the Nocturnes against a decade of playing them. Not everything held. The best moments were extraordinary.</p>
-        <span class="card__byline">By <strong>Kim Ji-eun</strong> · 07 Jul</span>
-      </article>
-
-      <!-- Card 3 -->
-      <article class="card">
-        <div class="card__figure card__figure--c" aria-hidden="true">
-          <svg viewBox="0 0 200 150" width="60" height="90">
-            <g fill="#F1ECE1" opacity="0.9">
-              <ellipse cx="100" cy="120" rx="18" ry="6"/>
-              <path d="M82 120 Q80 50 100 30 Q120 50 118 120 Z" fill="#F1ECE1" opacity="0.9"/>
-              <circle cx="100" cy="35" r="2"/>
-            </g>
-            <path d="M100 30 L100 15 Q95 10 92 15" stroke="#F1ECE1" stroke-width="1.2" fill="none" opacity="0.85"/>
-          </svg>
-        </div>
-        <span class="card__tag">Season Preview · Vienna</span>
-        <h3 class="card__title">Vienna's next season, and the shadow it doesn't <em>quite</em> shake.</h3>
-        <p class="card__dek">Programming built around Beethoven and Mahler — again — as the Philharmonic keeps the debate over its future one polite step behind the box office.</p>
-        <span class="card__byline">By <strong>Hans Reiter</strong> · 06 Jul</span>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ OP. 02 — REVIEWS + LISTINGS SPLIT ============ -->
-  <section class="section" id="reviews">
-    <div class="section__head">
-      <span class="section__op">Op. 02</span>
-      <h2 class="section__title">On the <em>desk</em> · reviews &amp; upcoming</h2>
-      <a href="#" class="section__more">Archive →</a>
-      <div class="section__rule"></div>
-    </div>
-
-    <div class="split">
-
-      <!-- Reviews column -->
-      <div class="split__col">
-        <h3>Recent <em>Reviews</em></h3>
-        <ol class="reviews">
-
-          <li class="review">
-            <div class="review__stars">
-              <span class="stars" aria-label="Five stars">★★★★★</span>
-              <span class="review__score">Editor's Choice</span>
-            </div>
-            <div>
-              <h4 class="review__title">Rattle · BRSO · Mahler <em>Third</em></h4>
-              <p class="review__meta"><strong>Isarphilharmonie, Munich</strong> · Sir Simon Rattle returns to Mahler with a slowness that reads not as indulgence but as belief.</p>
-            </div>
-          </li>
-
-          <li class="review">
-            <div class="review__stars">
-              <span class="stars" aria-label="Four stars"><span>★★★★</span><span class="hollow">★</span></span>
-              <span class="review__score">Highly Recommended</span>
-            </div>
-            <div>
-              <h4 class="review__title">Vänskä · Seoul Philharmonic · <em>Sibelius</em> Two</h4>
-              <p class="review__meta"><strong>Seoul Arts Center</strong> · Broad, honest, a little too polite in the finale — but a Seoul Phil that finally sounds like it means the second theme.</p>
-            </div>
-          </li>
-
-          <li class="review">
-            <div class="review__stars">
-              <span class="stars" aria-label="Five stars">★★★★★</span>
-              <span class="review__score">Recording of the Month</span>
-            </div>
-            <div>
-              <h4 class="review__title">Igor Levit · Beethoven <em>Late Sonatas</em></h4>
-              <p class="review__meta"><strong>Wigmore Hall, London</strong> · Op. 111 as an argument, not a benediction. He plays as if he has just lost the argument, and it is beautiful.</p>
-            </div>
-          </li>
-
-          <li class="review">
-            <div class="review__stars">
-              <span class="stars" aria-label="Four stars"><span>★★★★</span><span class="hollow">★</span></span>
-              <span class="review__score">Recommended</span>
-            </div>
-            <div>
-              <h4 class="review__title">Chung · KBS Symphony · Shostakovich <em>Ten</em></h4>
-              <p class="review__meta"><strong>Lotte Concert Hall, Seoul</strong> · The scherzo bites. The rest is less certain of what it is for.</p>
-            </div>
-          </li>
-
-        </ol>
-      </div>
-
-      <!-- Listings column -->
-      <div class="split__col" id="listings">
-        <h3>Upcoming <em>Concerts</em></h3>
-        <ol class="listings">
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">15</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">Berlin Philharmonic · Hrůša · Mahler <em>5</em></p>
-              <p class="listing__where"><strong>Berliner Philharmonie</strong> · 20:00</p>
-            </div>
-            <span class="listing__city">Berlin</span>
-          </li>
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">18</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">Vienna Phil · Mäkelä · Sibelius <em>2</em>, Bartók Concerto</p>
-              <p class="listing__where"><strong>Musikverein</strong> · 19:30</p>
-            </div>
-            <span class="listing__city">Vienna</span>
-          </li>
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">20</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">Seoul Philharmonic · V. Petrenko · Rachmaninov <em>2</em></p>
-              <p class="listing__where"><strong>Lotte Concert Hall</strong> · 20:00</p>
-            </div>
-            <span class="listing__city">Seoul</span>
-          </li>
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">22</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">LSO · Pappano · Verdi <em>Requiem</em></p>
-              <p class="listing__where"><strong>Barbican Hall</strong> · 19:00</p>
-            </div>
-            <span class="listing__city">London</span>
-          </li>
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">25</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">KBS Symphony · Chung Myung-whun · Beethoven <em>9</em></p>
-              <p class="listing__where"><strong>Seoul Arts Center</strong> · 19:30</p>
-            </div>
-            <span class="listing__city">Seoul</span>
-          </li>
-
-          <li class="listing">
-            <div class="listing__date">
-              <span class="listing__day">28</span>
-              <span class="listing__mon">Jul</span>
-            </div>
-            <div class="listing__body">
-              <p class="listing__prog">Royal Concertgebouw · Mäkelä · Sibelius <em>5</em></p>
-              <p class="listing__where"><strong>Concertgebouw</strong> · 20:15</p>
-            </div>
-            <span class="listing__city">Amsterdam</span>
-          </li>
-
-        </ol>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ OP. 03 — INTERVIEW ============ -->
-  <section class="section" id="interviews">
-    <div class="section__head">
-      <span class="section__op">Op. 03</span>
-      <h2 class="section__title">In <em>conversation</em></h2>
-      <a href="#" class="section__more">All Interviews →</a>
-      <div class="section__rule"></div>
-    </div>
-
-    <article class="interview">
-      <figure class="interview__figure" aria-hidden="true">
-        <svg viewBox="0 0 200 250" width="80%" height="80%">
-          <!-- stylised piano silhouette -->
-          <g fill="#F1ECE1" opacity="0.9">
-            <ellipse cx="100" cy="90" rx="26" ry="30"/>
-            <path d="M60 130 Q60 200 100 200 Q140 200 140 130 Z"/>
-          </g>
-          <g stroke="#F1ECE1" stroke-width="1.2" fill="none" opacity="0.7">
-            <line x1="50" y1="220" x2="150" y2="220"/>
-            <line x1="55" y1="228" x2="145" y2="228"/>
-          </g>
-        </svg>
-      </figure>
-
-      <div class="interview__body">
-        <span class="eyebrow eyebrow--wine">Interview · Sunwook Kim</span>
-        <h3>Sunwook Kim on returning to Beethoven, and the concertos that still <em>frighten</em> him.</h3>
-        <blockquote class="interview__pull">
-          "The concertos still frighten me — and that's the point. The day they stop frightening me is the day I stop playing them well."
-        </blockquote>
-        <p style="color: var(--ink-mute); margin: 0 0 24px; max-width: 52ch;">
-          Ahead of a nine-city European tour with the Bamberg Symphony, the Korean pianist speaks about age, tempo, and why he has finally stopped teaching Op. 111.
+<!-- ABOUT ORCHESTRA -->
+<section class="section about" id="about" data-nav="오케스트라">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="tag on-dark reveal">Orchestra · 한강 필하모닉</div>
+        <h2 class="h-lead reveal d1">서울의 밤을<br>연주하는 사람들</h2>
+        <p class="body reveal d1">
+          한강 필하모닉 오케스트라는 서울을 기반으로 활동하는 90인 편성의 교향악단입니다.
+          정통 클래식의 깊이와 대중과 호흡하는 기획력을 두루 갖추고, 매 시즌 하나의 테마로
+          엮은 정기연주회를 선보이며 폭넓은 관객층의 사랑을 받고 있습니다.
         </p>
-        <span class="interview__byline">Interview by <strong>Park Hyun-woo</strong> · 40 min read</span>
+        <div class="about-pts">
+          <div class="pt reveal d2"><div class="i">◈</div><div><b>테마가 있는 정기연주회</b><span>매 시즌 하나의 이야기로 프로그램을 구성하는 시그니처 시리즈</span></div></div>
+          <div class="pt reveal d2"><div class="i">◎</div><div><b>도시와 함께하는 무대</b><span>수도권 주요 공연장을 순회하며 지역 관객과 만나는 열린 오케스트라</span></div></div>
+          <div class="pt reveal d3"><div class="i">♪</div><div><b>차세대 아티스트 협연</b><span>주목받는 젊은 연주자를 무대에 세우는 협연 프로그램 운영</span></div></div>
+        </div>
       </div>
-    </article>
-  </section>
+      <div class="about-media reveal d2"><div class="plate"></div></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ NEWSLETTER ============ -->
-  <section class="downbeat" id="downbeat">
-    <div class="downbeat__eyebrow">The Weekly Downbeat</div>
-    <h2 class="downbeat__title">Reviews, interviews, and a proper <em>concert diary</em> — one email, every Friday.</h2>
-    <p class="downbeat__dek">Written by editors in Berlin, London, and Seoul. Six minutes of reading. No press releases dressed as news.</p>
-    <form class="downbeat__form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
-      <input type="email" placeholder="your@email.com" aria-label="Email address" required>
-      <button type="submit">Subscribe →</button>
-    </form>
-    <p class="downbeat__note">Free · Unsubscribe any time · Issue 037 goes out Friday 17 July</p>
-  </section>
+<!-- PROGRAM -->
+<section class="section prog" id="program" data-nav="프로그램">
+  <div class="wrap">
+    <div class="tag reveal">Program · 프로그램</div>
+    <h2 class="h-lead reveal d1">두 개의 밤,<br>하나의 하늘로 이어지다</h2>
+    <div class="prog-grid">
+      <div class="part reveal d1">
+        <div class="pt">Part I</div>
+        <h3>밤의 서정 · 달빛 아래에서</h3>
+        <ul class="works">
+          <li><span class="mv">01</span><div><div class="cp">Debussy</div><div class="wk">달빛 &lsquo;Clair de Lune&rsquo; (관현악 편곡)</div><div class="no">고요한 밤을 여는 서주</div></div></li>
+          <li><span class="mv">02</span><div><div class="cp">Rachmaninoff</div><div class="wk">피아노 협주곡 제2번 c단조</div><div class="no">협연 · 피아니스트 한도경</div></div></li>
+        </ul>
+      </div>
+      <div class="part reveal d2">
+        <div class="pt">Part II</div>
+        <h3>별의 대서사 · 밤하늘의 여정</h3>
+        <ul class="works">
+          <li><span class="mv">03</span><div><div class="cp">Holst</div><div class="wk">모음곡 &lsquo;행성&rsquo; 中 &lsquo;목성, 기쁨을 가져오는 자&rsquo;</div><div class="no">웅장하게 펼쳐지는 밤하늘</div></div></li>
+          <li><span class="mv">04</span><div><div class="cp">Rimsky-Korsakov</div><div class="wk">교향 모음곡 &lsquo;세헤라자데&rsquo;</div><div class="no">천일야화, 밤의 대미를 장식하는 피날레</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="foot">
-    <div class="foot__brand">
-      <h4>CADENZA<span>.</span></h4>
-      <p>A review of orchestras, concertos, and the conversations behind them. Europe &amp; Korea Edition.</p>
-    </div>
-    <div class="foot__col">
-      <h5>Sections</h5>
-      <ul>
-        <li><a href="#latest">Latest</a></li>
-        <li><a href="#orchestras">Orchestras</a></li>
-        <li><a href="#concertos">Concertos</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-      </ul>
-    </div>
-    <div class="foot__col">
-      <h5>Editions</h5>
-      <ul>
-        <li><a href="#europe">Europe</a></li>
-        <li><a href="#korea">Korea</a></li>
-        <li><a href="#listings">Listings</a></li>
-        <li><a href="#interviews">Interviews</a></li>
-      </ul>
-    </div>
-    <div class="foot__col">
-      <h5>Follow</h5>
-      <ul>
-        <li><a href="#downbeat">Newsletter</a></li>
-        <li><a href="#">RSS Feed</a></li>
-        <li><a href="#">Ethics &amp; Bylines</a></li>
-        <li><a href="#">한국어 판</a></li>
-      </ul>
-    </div>
-    <div class="foot__base">
-      <span>© 2026 CADENZA. All rights reserved.</span>
-      <span>Issue Nº 037 · Set in Fraunces &amp; Source Serif</span>
-    </div>
-  </footer>
+<!-- ARTISTS -->
+<section class="section perf" id="artists" data-nav="출연진">
+  <div class="wrap">
+    <div class="tag reveal">Artists · 출연진</div>
+    <h2 class="h-lead reveal d1">밤을 지휘하는 손,<br>별을 노래하는 건반</h2>
 
-</div>
+    <div class="artist">
+      <div class="a-media reveal"><div class="plate" data-img="1519683384663-c9b45c7bb2d5"></div></div>
+      <div class="a-body reveal d1">
+        <div class="role">Conductor · 상임지휘자</div>
+        <h3>정우재<span class="en">Woojae Jung</span></h3>
+        <div class="tagline">섬세한 해석과 극적인 다이내믹의 지휘자</div>
+        <ul>
+          <li>現 <b>한강 필하모닉 오케스트라</b> 상임지휘자 겸 예술감독</li>
+          <li>정통 레퍼토리부터 테마 기획 공연까지 폭넓은 스펙트럼</li>
+          <li>국내외 무대에서 밤·자연을 테마로 한 프로그램으로 호평</li>
+        </ul>
+      </div>
+    </div>
 
+    <div class="artist flip">
+      <div class="a-media reveal"><div class="plate" data-img="1520523839897-bd0b52f945a0"></div></div>
+      <div class="a-body reveal d1">
+        <div class="role">Piano · 협연</div>
+        <h3>한도경<span class="en">Dokyung Han</span></h3>
+        <div class="tagline">서정과 폭발력을 겸비한 차세대 피아니스트</div>
+        <ul>
+          <li>국내외 유수 콩쿠르 입상 경력의 주목받는 젊은 연주자</li>
+          <li>라흐마니노프 등 낭만주의 협주곡 해석에서 특히 높은 평가</li>
+          <li>깊은 음색과 서정적 프레이징으로 밤의 정서를 완성</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE (interactive) -->
+<section class="section sched" id="schedule" data-nav="일정">
+  <div class="wrap">
+    <div class="tag reveal">Schedule · 공연 일정</div>
+    <h2 class="h-lead reveal d1">세 번의 밤,<br>세 곳의 무대에서</h2>
+    <div class="sched-grid">
+      <div class="sched-list reveal d1" id="schedList">
+        <button class="sched-date active" data-c="한강아트센터 콘서트홀" data-en="Opening Night" data-meta="2026. 11. 20 (금) 19:30 · 개막 공연" data-desc="시즌의 문을 여는 개막 무대. 프로그램 전곡을 만나는 가장 완성도 높은 밤." data-img="1519683384663-c9b45c7bb2d5">
+          <span class="d">11.20<small>FRI</small></span><span class="v">한강아트센터 콘서트홀</span><span class="t">19:30</span></button>
+        <button class="sched-date" data-c="리버사이드 콘서트홀" data-en="Family Night" data-meta="2026. 11. 22 (일) 17:00 · 가족의 밤" data-desc="온 가족이 함께 즐기는 이른 저녁 공연. 짧은 해설과 함께하는 밤하늘 여행." data-img="1470019693664-1d202d2c0907">
+          <span class="d">11.22<small>SUN</small></span><span class="v">리버사이드 콘서트홀</span><span class="t">17:00</span></button>
+        <button class="sched-date" data-c="그랜드 심포니홀" data-en="Special Gala" data-meta="2026. 11. 28 (토) 19:30 · 특별 갈라" data-desc="시즌을 마무리하는 갈라 무대. 앙코르와 특별 프로그램이 더해지는 폐막의 밤." data-img="1503095396549-807759245b35">
+          <span class="d">11.28<small>SAT</small></span><span class="v">그랜드 심포니홀</span><span class="t">19:30</span></button>
+      </div>
+      <div class="sched-detail reveal d2" id="schedDetail">
+        <div class="plate" id="schedPlate"></div>
+        <div class="info">
+          <div class="c" id="schedCity">한강아트센터 콘서트홀<span class="en" id="schedEn">Opening Night</span></div>
+          <div class="meta2" id="schedMeta">2026. 11. 20 (금) 19:30 · 개막 공연</div>
+          <div class="desc" id="schedDesc">시즌의 문을 여는 개막 무대. 프로그램 전곡을 만나는 가장 완성도 높은 밤.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section exp" data-nav="관람">
+  <div class="wrap">
+    <div class="tag reveal">Experience · 이 공연을 추천하는 이유</div>
+    <h2 class="h-lead reveal d1">왜 이 밤을<br>놓치지 말아야 할까요</h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal d1"><div class="ico">◑</div><h4>테마가 있는 밤</h4>
+        <p>낱개의 명곡이 아니라, ‘밤’이라는 하나의 이야기로 엮인 흐름을 온전히 감상합니다.</p></div>
+      <div class="exp-card reveal d1"><div class="ico">♪</div><h4>익숙한 명곡의 재발견</h4>
+        <p>달빛부터 세헤라자데까지, 누구나 아는 선율을 오케스트라의 밀도로 새롭게 만납니다.</p></div>
+      <div class="exp-card reveal d2"><div class="ico">✦</div><h4>차세대 협연자</h4>
+        <p>주목받는 젊은 피아니스트의 라흐마니노프 협주곡을 라이브로 경험합니다.</p></div>
+      <div class="exp-card reveal d2"><div class="ico">◎</div><h4>가까운 무대</h4>
+        <p>수도권 세 곳의 공연장에서, 원하는 날짜와 장소를 골라 편하게 관람할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section class="section tick" id="tickets" data-nav="티켓">
+  <div class="wrap">
+    <div class="tag reveal">Tickets · 좌석 및 예매 안내</div>
+    <h2 class="h-lead reveal d1">좌석 안내</h2>
+    <div class="tick-grid">
+      <div class="tier best reveal d1"><div class="tg">R</div><div class="seat">R석 · 1층 중앙</div>
+        <div class="price">120,000<small>원</small></div><div class="note">최상의 음향과 시야</div></div>
+      <div class="tier reveal d1"><div class="tg">S</div><div class="seat">S석 · 1·2층</div>
+        <div class="price">90,000<small>원</small></div><div class="note">균형 잡힌 관람 자리</div></div>
+      <div class="tier reveal d2"><div class="tg">A</div><div class="seat">A석 · 2·3층</div>
+        <div class="price">60,000<small>원</small></div><div class="note">합리적인 가격대</div></div>
+      <div class="tier reveal d2"><div class="tg">B</div><div class="seat">B석 · 3층</div>
+        <div class="price">40,000<small>원</small></div><div class="note">부담 없는 입문 좌석</div></div>
+    </div>
+    <p class="tick-foot">* 상기 좌석·가격은 예시이며 실제 공연과 무관합니다. 청소년·경로 할인 및 단체 예매는 별도 문의.</p>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" data-nav="예매">
+  <div class="fbg" id="finaleBg"></div>
+  <div class="fin-inner">
+    <div class="fin-ey reveal">Hangang Philharmonic · Vol. 21</div>
+    <h2 class="reveal d1">달과 별, 그리고 밤</h2>
+    <div class="mus reveal d2">&ldquo; Moon, Stars &amp; the Night &rdquo;</div>
+    <div class="kr reveal d3">도시의 불이 꺼지면, 오케스트라의 밤이 시작됩니다.</div>
+    <a class="cta reveal d3" href="#schedule">공연 일정 보기</a>
+    <div class="credit reveal d4">2026 Season · Proposal</div>
+  </div>
+</section>
+
+<footer>
+  한강 필하모닉 오케스트라 · 정기연주회 Vol. 21 &nbsp;·&nbsp; <b>Moon, Stars &amp; the Night</b>
+  <div class="disc">본 웹 페이지는 디자인 샘플이며, 등장하는 오케스트라·지휘자·연주자·공연장·일정·가격 등 모든 정보는 임의로 제작된 가상 예시입니다.</div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.plate[data-img]').forEach(function(p){
+    var id=p.getAttribute('data-img');
+    var url='https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=80';
+    p.style.backgroundImage='linear-gradient(200deg,rgba(198,161,91,.30),rgba(11,26,52,.55)),url("'+url+'")';
+    p.style.backgroundBlendMode='multiply';p.style.backgroundColor='#132649';
+  });
+
+  /* animated moon phases */
+  var moonLit=document.getElementById('moonLit'),moonHalo=document.getElementById('moonHalo');
+  function litPath(cx,cy,r,phase){
+    var m=Math.cos(2*Math.PI*phase),rx=r*Math.abs(m),T=[cx,cy-r],B=[cx,cy+r],
+        waxing=phase<0.5,crescent=m>0,limbSweep=waxing?1:0,termSweep;
+    if(waxing){termSweep=crescent?0:1;}else{termSweep=crescent?1:0;}
+    return "M "+T[0]+" "+T[1]+" A "+r+" "+r+" 0 0 "+limbSweep+" "+B[0]+" "+B[1]+
+           " A "+rx.toFixed(2)+" "+r+" 0 0 "+termSweep+" "+T[0]+" "+T[1]+" Z";
+  }
+  function drawMoon(ph){
+    if(!moonLit)return;
+    moonLit.setAttribute('d',litPath(100,100,62,ph));
+    var frac=(1-Math.cos(2*Math.PI*ph))/2;
+    if(moonHalo)moonHalo.style.opacity=(0.32+frac*0.66).toFixed(2);
+  }
+  if(moonLit){
+    if(reduce){drawMoon(0.17);}
+    else{
+      var mphase=0.06,mlast=0;
+      (function moonFrame(t){
+        if(!mlast)mlast=t;var dt=t-mlast;mlast=t;
+        mphase=(mphase+dt/18000)%1;   /* one full new→full→new cycle ~18s */
+        drawMoon(mphase);requestAnimationFrame(moonFrame);
+      })(0);
+    }
+  }
+
+  var progress=document.getElementById('progress'),topbar=document.getElementById('topbar'),
+      heroBg=document.getElementById('heroBg'),finaleBg=document.getElementById('finaleBg'),ticking=false;
+  function onScroll(){
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(h>0?(st/h*100):0)+'%';
+    if(st>60)topbar.classList.add('solid');else topbar.classList.remove('solid');
+    if(!reduce){
+      if(heroBg&&st<window.innerHeight){heroBg.style.transform='translateY('+(st*0.28)+'px) scale(1.06)';}
+      if(finaleBg){var r=finaleBg.parentElement.getBoundingClientRect();
+        if(r.top<window.innerHeight&&r.bottom>0){finaleBg.style.transform='translateY('+((window.innerHeight-r.top)*0.06)+'px)';}}
+    }
+    updateDots(st);ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+
+  var spot=document.getElementById('spot'),hero=document.getElementById('hero');
+  if(spot&&!reduce){
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+      spot.style.background='radial-gradient(320px 320px at '+(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px,rgba(228,207,157,.18),transparent 70%)';});
+    hero.addEventListener('pointerleave',function(){
+      spot.style.background='radial-gradient(320px 320px at 50% 28%,rgba(228,207,157,.15),transparent 70%)';});
+  }
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');
+      if(e.target.dataset.count!==undefined)countUp(e.target);io.unobserve(e.target);}});
+  },{threshold:0.16,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal,.about,.artist,[data-count]').forEach(function(el){io.observe(el);});
+
+  /* night sky: draw each constellation as it scrolls into view */
+  document.querySelectorAll('.c-link').forEach(function(p){
+    var len=p.getTotalLength();
+    p.style.strokeDasharray=len;p.style.strokeDashoffset=reduce?0:len;
+  });
+  var sky=document.getElementById('sky');
+  if(reduce){
+    document.querySelectorAll('.constel').forEach(function(c){c.classList.add('in');});
+    if(sky)sky.classList.add('in');
+  }else{
+    var skyIo=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('.c-link').forEach(function(p){p.style.strokeDashoffset=0;});
+          skyIo.unobserve(e.target);
+        }
+      });
+    },{threshold:0.35,rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('.constel').forEach(function(c){skyIo.observe(c);});
+    if(sky){var dustIo=new IntersectionObserver(function(en){
+      en.forEach(function(e){if(e.isIntersecting){sky.classList.add('in');dustIo.disconnect();}});
+    },{threshold:0.15});dustIo.observe(sky);}
+  }
+
+  function countUp(el){
+    var target=parseInt(el.dataset.count,10);
+    var s=el.querySelector('small');var suf=s?s.outerHTML:'';
+    if(reduce){el.innerHTML=target+suf;return;}
+    var dur=1400,start=null;
+    function tick(t){if(!start)start=t;var p=Math.min((t-start)/dur,1);
+      var val=Math.floor((1-Math.pow(1-p,3))*target);el.innerHTML=val+suf;
+      if(p<1)requestAnimationFrame(tick);else el.innerHTML=target+suf;}
+    requestAnimationFrame(tick);
+  }
+
+  var navSecs=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var dotnav=document.getElementById('dotnav'),dots=[];
+  navSecs.forEach(function(s){var b=document.createElement('button');
+    b.setAttribute('data-l',s.getAttribute('data-nav'));
+    b.addEventListener('click',function(){window.scrollTo({top:s.offsetTop-40,behavior:reduce?'auto':'smooth'});});
+    dotnav.appendChild(b);dots.push({b:b,s:s});});
+  function updateDots(st){var mid=st+window.innerHeight*0.4,active=-1;
+    dots.forEach(function(d,i){if(d.s.offsetTop<=mid)active=i;});
+    dots.forEach(function(d,i){d.b.classList.toggle('active',i===active);});}
+
+  var items=[].slice.call(document.querySelectorAll('.sched-date')),
+      dDetail=document.getElementById('schedDetail'),dPlate=document.getElementById('schedPlate'),
+      dCity=document.getElementById('schedCity'),dEn=document.getElementById('schedEn'),
+      dMeta=document.getElementById('schedMeta'),dDesc=document.getElementById('schedDesc');
+  function setPlate(id){dPlate.style.backgroundImage='linear-gradient(200deg,rgba(198,161,91,.25),rgba(7,15,34,.55)),url("https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=80")';dPlate.style.backgroundBlendMode='multiply';dPlate.style.backgroundColor='#132649';}
+  setPlate(items[0].getAttribute('data-img'));
+  items.forEach(function(c){c.addEventListener('click',function(){
+    items.forEach(function(x){x.classList.remove('active');});c.classList.add('active');
+    dDetail.classList.add('swap');
+    setTimeout(function(){
+      dCity.childNodes[0].nodeValue=c.getAttribute('data-c');
+      dEn.textContent=c.getAttribute('data-en');
+      dMeta.textContent=c.getAttribute('data-meta');
+      dDesc.textContent=c.getAttribute('data-desc');
+      setPlate(c.getAttribute('data-img'));dDetail.classList.remove('swap');
+    },260);
+  });});
+
+  onScroll();
+})();
+</script>
 </body>
 </html>
