@@ -83,7 +83,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--o
     radial-gradient(100% 80% at 18% 100%,rgba(156,192,232,.14),transparent 55%),
     linear-gradient(180deg,#0a1428,#0b1a34 42%,#050b1a);}
 .hero-bg::after{content:"";position:absolute;inset:0;
-  background:url("https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1900&q=80") center/cover;
+  background:url("https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1900&q=80") center/cover;
   opacity:.32;mix-blend-mode:luminosity;}
 .spot{position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .2s;
   background:radial-gradient(320px 320px at 50% 28%,rgba(228,207,157,.15),transparent 70%);}
@@ -122,13 +122,13 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--o
   box-shadow:0 0 6px rgba(255,255,255,.7);animation:mtw 4.5s ease-in-out infinite;}
 @keyframes mtw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
 .moon-wrap{position:absolute;top:clamp(64px,13vh,132px);right:clamp(24px,9vw,150px);
-  z-index:2;width:clamp(118px,17vw,216px);aspect-ratio:1;pointer-events:none;}
-.moon-wrap .halo{position:absolute;inset:-42%;border-radius:50%;opacity:.5;transition:opacity .4s;
-  background:radial-gradient(circle,rgba(228,207,157,.30),rgba(228,207,157,.07) 44%,transparent 68%);
-  filter:blur(6px);}
+  z-index:2;width:clamp(104px,15vw,188px);aspect-ratio:1;pointer-events:none;}
+.moon-wrap .halo{position:absolute;inset:-72%;border-radius:50%;opacity:.5;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(234,222,198,.20),rgba(234,222,198,.05) 36%,transparent 62%);
+  filter:blur(12px);}
 .moon-svg{position:relative;width:100%;height:100%;display:block;
-  filter:drop-shadow(0 0 24px rgba(228,207,157,.35));}
-@media(max-width:640px){.moon-wrap{top:88px;right:18px;width:112px}.hero-stars{inset:0 0 55% 0}}
+  filter:drop-shadow(0 0 30px rgba(234,222,198,.26));}
+@media(max-width:640px){.moon-wrap{top:88px;right:18px;width:104px}.hero-stars{inset:0 0 55% 0}}
 
 /* CONCEPT / VISION */
 .vision{background:linear-gradient(180deg,#050b1a,#0b1a34 60%,#0a1730);color:var(--on-dark);
@@ -189,7 +189,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--o
 .about-media .plate{position:absolute;inset:0;background-size:cover;background-position:center;
   transform:scale(1.3);transition:transform 1.6s cubic-bezier(.16,.7,.2,1);
   background-image:linear-gradient(200deg,rgba(198,161,91,.26),rgba(11,26,52,.6)),
-    url("https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1400&q=80");
+    url("https://images.unsplash.com/photo-1519683384663-c9b45c7bb2d5?auto=format&fit=crop&w=1400&q=80");
   background-blend-mode:multiply;}
 .about.in .about-media .plate{transform:scale(1);}
 
@@ -293,13 +293,16 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--o
 
 /* FINALE */
 .finale{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;
-  position:relative;overflow:hidden;background:var(--ink-2);color:var(--on-dark);}
+  position:relative;overflow:hidden;background:#04060e;color:var(--on-dark);}
 .finale .fbg{position:absolute;inset:-6% 0;z-index:0;will-change:transform;
-  background:radial-gradient(60% 50% at 50% 40%,rgba(198,161,91,.2),transparent 70%),
-    linear-gradient(180deg,#050b1a,#0b1a34 55%,#050b1a);}
-.finale .fbg::after{content:"";position:absolute;inset:0;
-  background:url("https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1800&q=80") center/cover;
-  opacity:.18;mix-blend-mode:luminosity;}
+  background:radial-gradient(72% 62% at 50% 42%,rgba(18,30,58,.55),transparent 72%),
+    linear-gradient(180deg,#04060e,#070f22 52%,#03050c);}
+.finale-stars{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.fstar{position:absolute;border-radius:50%;background:#fff;opacity:.5;
+  animation:ftw var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s);}
+.fstar.glow{box-shadow:0 0 6px 1px rgba(255,255,255,.5);}
+.fstar.gold{background:#f3e6c4;}
+@keyframes ftw{0%,100%{opacity:.12;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
 .finale .fin-inner{position:relative;z-index:2;padding:0 24px;}
 .finale .fin-ey{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;}
 .finale h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(28px,5vw,56px);
@@ -307,10 +310,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--o
 .finale .mus{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-lite);
   font-size:clamp(20px,3vw,34px);margin:18px 0 30px;}
 .finale .kr{font-family:'Noto Serif KR',serif;font-weight:400;color:var(--on-dark);font-size:clamp(15px,1.8vw,19px);}
-.cta{display:inline-block;margin-top:40px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink);background:linear-gradient(180deg,var(--gold-lite),var(--gold));padding:15px 40px;border-radius:2px;
-  text-decoration:none;font-weight:700;transition:transform .4s,box-shadow .4s;box-shadow:0 18px 40px -18px rgba(198,161,91,.6);}
-.cta:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(198,161,91,.7);}
+.cta{display:inline-block;margin-top:40px;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-lite);background:transparent;padding:15px 40px;border:1px solid rgba(198,161,91,.55);
+  border-radius:2px;text-decoration:none;font-weight:500;transition:background .4s,border-color .4s,transform .4s;}
+.cta:hover{background:rgba(198,161,91,.12);border-color:var(--gold);transform:translateY(-3px);}
 .finale .credit{margin-top:44px;font-size:11px;letter-spacing:.3em;color:var(--on-dark-mute);text-transform:uppercase;}
 
 footer{background:#050b1a;color:var(--on-dark-mute);text-align:center;padding:34px 20px;
@@ -364,20 +367,28 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
     <div class="halo" id="moonHalo"></div>
     <svg class="moon-svg" viewBox="0 0 200 200">
       <defs>
-        <radialGradient id="moonlit" cx="42%" cy="38%" r="74%">
-          <stop offset="0%" stop-color="#fffdf6"/>
-          <stop offset="55%" stop-color="#f2e9d1"/>
-          <stop offset="100%" stop-color="#d7c496"/>
+        <radialGradient id="moonSurf" cx="40%" cy="36%" r="80%">
+          <stop offset="0%" stop-color="#fffdf7"/>
+          <stop offset="44%" stop-color="#f2ecdb"/>
+          <stop offset="80%" stop-color="#e2d5ba"/>
+          <stop offset="100%" stop-color="#c9b78f"/>
         </radialGradient>
-        <filter id="msoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+        <radialGradient id="moonRim" cx="50%" cy="50%" r="50%">
+          <stop offset="80%" stop-color="rgba(255,251,240,0)"/>
+          <stop offset="96%" stop-color="rgba(255,251,240,.45)"/>
+          <stop offset="100%" stop-color="rgba(255,251,240,0)"/>
+        </radialGradient>
+        <filter id="moonBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
+        <filter id="craterBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
         <clipPath id="litClip"><use href="#moonLit"/></clipPath>
       </defs>
-      <circle cx="100" cy="100" r="62" fill="rgba(233,228,212,.05)"/>
-      <path id="moonLit" fill="url(#moonlit)" filter="url(#msoft)" d=""/>
-      <g clip-path="url(#litClip)" opacity=".14" fill="#b09867">
-        <circle cx="82" cy="80" r="9"/><circle cx="122" cy="98" r="6"/>
-        <circle cx="96" cy="130" r="11"/><circle cx="130" cy="72" r="4.5"/>
-        <circle cx="72" cy="114" r="5"/><circle cx="112" cy="118" r="4"/>
+      <path id="moonLit" fill="url(#moonSurf)" filter="url(#moonBlur)" d=""/>
+      <g clip-path="url(#litClip)">
+        <g filter="url(#craterBlur)" opacity=".06" fill="#9c8a63">
+          <circle cx="84" cy="82" r="10"/><circle cx="122" cy="104" r="7"/>
+          <circle cx="98" cy="134" r="9"/><circle cx="128" cy="74" r="5"/>
+        </g>
+        <circle cx="100" cy="100" r="62" fill="url(#moonRim)"/>
       </g>
     </svg>
   </div>
@@ -386,7 +397,7 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
     <h1 class="ld a2">달과 별, <span class="em">그리고 밤</span></h1>
     <div class="en-title ld a2">Moon, Stars &amp; the Night</div>
     <p class="sub ld a3">
-      도시의 불이 하나둘 꺼지는 시간, 90인의 오케스트라가 밤의 하늘을 연주합니다.
+      도시의 불이 하나둘 꺼지는 시간, 60인의 오케스트라가 밤의 하늘을 연주합니다.
       달빛에서 별의 대서사까지 — 하루의 끝에서 만나는 한 편의 음악.
     </p>
     <div class="meta ld a4">
@@ -486,7 +497,7 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
 <!-- STATS -->
 <section class="stats">
   <div class="stats-grid">
-    <div class="stat reveal"><div class="n" data-count="90"><small>인</small></div><div class="l">오케스트라 편성</div></div>
+    <div class="stat reveal"><div class="n" data-count="60"><small>인</small></div><div class="l">오케스트라 편성</div></div>
     <div class="stat reveal d1"><div class="n" data-count="2"><small>부</small></div><div class="l">프로그램 구성</div></div>
     <div class="stat reveal d2"><div class="n" data-count="120"><small>분</small></div><div class="l">러닝타임 (인터미션 포함)</div></div>
     <div class="stat reveal d3"><div class="n" data-count="21">0</div><div class="l">정기연주회 Vol.</div></div>
@@ -501,7 +512,7 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
         <div class="tag on-dark reveal">Orchestra · 한강 필하모닉</div>
         <h2 class="h-lead reveal d1">서울의 밤을<br>연주하는 사람들</h2>
         <p class="body reveal d1">
-          한강 필하모닉 오케스트라는 서울을 기반으로 활동하는 90인 편성의 교향악단입니다.
+          한강 필하모닉 오케스트라는 서울을 기반으로 활동하는 60인 편성의 교향악단입니다.
           정통 클래식의 깊이와 대중과 호흡하는 기획력을 두루 갖추고, 매 시즌 하나의 테마로
           엮은 정기연주회를 선보이며 폭넓은 관객층의 사랑을 받고 있습니다.
         </p>
@@ -644,6 +655,7 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
 <!-- FINALE -->
 <section class="finale" data-nav="예매">
   <div class="fbg" id="finaleBg"></div>
+  <div class="finale-stars" id="finaleStars" aria-hidden="true"></div>
   <div class="fin-inner">
     <div class="fin-ey reveal">Hangang Philharmonic · Vol. 21</div>
     <h2 class="reveal d1">달과 별, 그리고 밤</h2>
@@ -790,6 +802,26 @@ footer .disc{font-size:11px;color:rgba(247,242,232,.4);margin-top:8px;}
       setPlate(c.getAttribute('data-img'));dDetail.classList.remove('swap');
     },260);
   });});
+
+  /* finale: scattered twinkling starfield */
+  var fstars=document.getElementById('finaleStars');
+  if(fstars){
+    var N=76,frag=document.createDocumentFragment();
+    for(var i=0;i<N;i++){
+      var s=document.createElement('span');
+      var cls='fstar';var rnd=Math.random();
+      if(rnd<0.16)cls+=' glow';else if(rnd<0.30)cls+=' gold';
+      s.className=cls;
+      var sz=(Math.random()*1.9+0.7).toFixed(2);
+      s.style.width=sz+'px';s.style.height=sz+'px';
+      s.style.left=(Math.random()*100).toFixed(2)+'%';
+      s.style.top=(Math.random()*100).toFixed(2)+'%';
+      s.style.setProperty('--d',(Math.random()*3.2+2.4).toFixed(2)+'s');
+      s.style.setProperty('--dl',(Math.random()*4.5).toFixed(2)+'s');
+      frag.appendChild(s);
+    }
+    fstars.appendChild(frag);
+  }
 
   onScroll();
 })();
